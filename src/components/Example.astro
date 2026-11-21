@@ -1,0 +1,70 @@
+<div class="example">
+  <div class="example-title">
+    <slot name="title" />
+  </div>
+  <div class="example-content">
+    <slot />
+  </div>
+</div>
+
+<style>
+  .example {
+    margin: 1.5rem 0;
+    max-width: 68ch;
+    border: 1px solid var(--color-border);
+    border-radius: 0.5rem;
+    background: var(--color-background);
+  }
+
+  .example-title {
+    color: var(--color-on-primary);
+    padding: 0.625rem 1rem;
+    font-size: 0.9375rem;
+    line-height: 1.5;
+    background: var(--color-accent);
+    border-bottom: none;
+  }
+
+  .example-title :global(p) {
+    display: inline;
+    max-width: none;
+    margin: 0;
+    color: var(--color-on-primary) !important;
+  }
+
+  .example-title :global(strong) {
+    color: var(--color-on-primary) !important;
+  }
+
+  .example-title :global(a) {
+    color: var(--color-on-primary) !important;
+    text-underline-offset: 2px;
+  }
+
+  .example-title :global(a:hover) {
+    color: var(--color-on-primary) !important;
+  }
+
+  .example-content {
+    padding: 0;
+  }
+
+  .example-content :global(> :first-child) {
+    margin-top: 0;
+  }
+
+  .example-content :global(> :last-child) {
+    margin-bottom: 0;
+  }
+
+  .example-content :global(p) {
+    max-width: none;
+  }
+
+  .example-content :global(pre) {
+    margin: 0;
+    padding: 1rem;
+    border: 0;
+    border-radius: 0;
+  }
+</style>

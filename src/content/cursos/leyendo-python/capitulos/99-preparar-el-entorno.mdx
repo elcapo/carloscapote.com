@@ -2,8 +2,8 @@
 title: "Preparar el entorno"
 description: "Preparamos nuestro equipo para seguir el curso con comodidad, instalando Git, uv, Python y clonando los repositorios de referencia."
 curso: "leyendo-python"
-bloque: "Fundamentos del lenguaje"
-orden: 0
+bloque: "Anexo"
+orden: 99
 draft: true
 ---
 
@@ -33,46 +33,38 @@ Por eso, te recomiendo que sigas las [instrucciones oficiales de instalación de
 
 Aunque entraremos en más detalle sobre las herramientas que debes de conocer para trabajar en proyectos escritos en Python, por el momento es suficiente con que instales **uv**, que es la herramienta que usaremos para gestionar dependencias, incluída la versión específica de Python que necesita cada proyecto.
 
-En la mayor parte de los casos, para instalar **uv** en Linux, o MacOS, o WSL, basta con ejecutar:
+En la mayor parte de los casos, para instalar **uv** en Linux, o MacOS, o Windows (vía WSL) basta con ejecutar:
 
 ```bash
 curl -LsSf https://astral.sh/uv/install.sh | sh
 ```
 
-Si tienes problemas, sigue las [instrucciones oficiales para instalar uv](https://docs.astral.sh/uv/getting-started/installation/).
+Si tienes problemas, sigue las [instrucciones oficiales para instalar **uv**](https://docs.astral.sh/uv/getting-started/installation/).
 
 ## Python
 
-**Python** es el lenguaje de programación sobre el que gira todo el curso. A lo largo de los capítulos vamos a asumir **Python 3.12** o superior, que es la versión con la que funcionan los proyectos de referencia.
+**Python** es el lenguaje de programación sobre el que gira todo el curso. A lo largo de los capítulos vamos a asumir **Python 3.14** o superior, que es la versión con la que funcionan los proyectos de referencia.
 
 Aunque tu sistema operativo ya traiga una versión de Python instalada, es buena práctica dejar que sea **uv** quien gestione una propia, aislada del sistema, ejecutando:
 
 ```bash
-uv python install 3.12
+uv python install 3.14
 ```
 
 Así el intérprete que usemos en el curso no interfiere ni con el Python del sistema ni con el de otros proyectos que tengas en el ordenador.
 
 ## Clonar los repositorios de referencia
 
-**Clonar** un repositorio consiste en descargar una copia local completa —código, historial de cambios y ramas— a una carpeta de tu ordenador. Para evitarte lanzar cada clonación a mano, el curso trae un pequeño script que lo hace por ti.
-
-Desde la raíz del curso:
-
-```bash
-uv run scripts/clone_repos.py
-```
-
-El script crea la carpeta `repositorios/` y dentro clona los seis proyectos que vamos a estudiar:
+**Clonar** un repositorio consiste en descargar una copia local completa —código, historial de cambios y ramas— a una carpeta de tu ordenador.
 
 | Proyecto | Origen |
 | --- | --- |
-| click | <https://github.com/pallets/click> |
-| more-itertools | <https://github.com/more-itertools/more-itertools> |
-| pendulum | <https://github.com/sdispater/pendulum> |
-| python-dotenv | <https://github.com/theskumar/python-dotenv> |
-| rich | <https://github.com/Textualize/rich> |
-| tenacity | <https://github.com/jd/tenacity> |
+| click | https://github.com/pallets/click |
+| more-itertools | https://github.com/more-itertools/more-itertools |
+| pendulum | https://github.com/sdispater/pendulum |
+| python-dotenv | https://github.com/theskumar/python-dotenv |
+| rich | https://github.com/Textualize/rich |
+| tenacity | https://github.com/jd/tenacity |
 
 Si más adelante vuelves a ejecutar el script, en lugar de clonar los repositorios desde cero, los actualiza con los últimos cambios usando:
 
@@ -80,4 +72,4 @@ Si más adelante vuelves a ejecutar el script, en lugar de clonar los repositori
 git pull --ff-only
 ```
 
-El flag `--ff-only` asegura que la actualización solo prospera si puede hacerse avanzando la rama local sin machacar cambios. Es útil por si alguna vez decides tocar las copias locales para hacer alguna prueba.
+El flag `--ff-only` asegura que la actualización solo se completa si puede hacerse avanzando la rama local sin machacar cambios. Es útil por si alguna vez decides tocar las copias locales para hacer alguna prueba.

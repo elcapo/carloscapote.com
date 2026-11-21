@@ -103,7 +103,7 @@
 
 /* Shiki dual-theme: light mode background */
 .astro-code {
-  border: 3px solid color-mix(in srgb,var(--color-accent) 50%,var(--color-border)) !important;
+  border: 3px solid var(--color-accent) !important;
   background-color: var(--color-muted) !important;
 }
 

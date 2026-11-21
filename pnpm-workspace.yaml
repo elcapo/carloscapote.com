@@ -1,2 +1,4 @@
-onlyBuiltDependencies:
-  - canvas
+allowBuilds:
+  canvas: true
+  esbuild: true
+  sharp: true

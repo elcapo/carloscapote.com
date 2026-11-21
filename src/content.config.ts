@@ -50,7 +50,7 @@ const cursos = defineCollection({
    la lección se renderiza sólo con contenido escrito. */
 const lecciones = defineCollection({
   loader: glob({
-    pattern: '*/capitulos/*.md',
+    pattern: '*/capitulos/*.{md,mdx}',
     base: './src/content/cursos',
   }),
   schema: z.object({

@@ -1,0 +1,58 @@
+---
+title: "Sintaxis y tipos básicos"
+description: "Palabras reservadas, nombres de variables y tipos de valores básicos."
+curso: "leyendo-python"
+bloque: "Fundamentos del lenguaje"
+orden: 0
+draft: true
+---
+
+import ChooChoo from "@choo-choo/astro";
+import { pythonPegParser } from "@choo-choo/parser-python-peg";
+import "@choo-choo/astro/styles.css";
+
+En un programa Python combinamos básicamente cuatro cosas:
+
+* Expresiones con las que definimos valores (ej. texto, números...).
+* Palabras propias que creamos para dar nombre a cosas.
+* Palabras que forman parte del lenguaje mismo (ej, `if`, `not`, `while`...).
+* Operadores y delimitadores con los que agrupamos y combinamos elementos.
+
+## Identificadores
+
+Los identificadores son etiquetas que podemos asignar a valores en nuestros programas. Sus nombres suelen empezar por una letra de la **a** a la **z** y también pueden contener números, aunque no en la primera posición.
+
+<ChooChoo
+    parser={pythonPegParser}
+    options={{ sizing: "fluid", choiceAlignment: "center" }}
+    rule="identifier"
+    compose="grouped"
+    source=
+{`
+    name_start:    "a"..."z" | "A"..."Z" | "_" | "non-ASCII character"
+    name_continue: name_start | "0"..."9"
+    NAME:          name_start name_continue*
+    identifier:    NAME
+`} />
+
+| Tipo | Identificador | Descripción |
+| --- | --- | --- |
+| **Variables** | `distancia_en_metros` | Suelen usarse palabras escritas en minúsculas y unidas por guiones bajos para nombrar variables y métodos. |
+| **Privado** | `_mensaje` | Suele usarse el guión bajo como prefijo para indicar que algo es interno y que no debería de ser utilizado desde fuera aunque sea posible hacerlo. |
+| **Métodos** | `convertir_metros_a_pies` | El uso de verbos al principio suele indicar que el identificador apunta a un método. |
+| **Constantes** | `VERSION` | Suele reservarse el uso de identificadores totalmente escritos en mayúsculas para dar nombres a constantes. |
+| **Evitable** | `año` | Suele evitarse el uso de caracteres especiales en los identificadores aún cuando el lenguaje lo permita. |
+
+### Palabras clave
+
+Las palabras clave que forman parte del lenguaje están reservadas y no pueden ser usadas como identificadores.
+
+```python
+False      await      else       import     pass
+None       break      except     in         raise
+True       class      finally    is         return
+and        continue   for        lambda     try
+as         def        from       nonlocal   while
+assert     del        global     not        with
+async      elif       if         or         yield
+```

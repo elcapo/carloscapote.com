@@ -17,6 +17,8 @@
     "@astrojs/markdown-remark": "^7.2.0",
     "@astrojs/mdx": "^7.0.0",
     "@astrojs/rss": "^4.0.18",
+    "@choo-choo/astro": "^0.2.0",
+    "@choo-choo/parser-python-peg": "^0.2.0",
     "@floating-ui/dom": "^1.7.6",
     "astro": "^7.0.3",
     "canvas": "^3.2.3",
