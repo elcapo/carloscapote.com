@@ -1,4 +1,5 @@
 import { defineConfig } from 'astro/config';
+import { fileURLToPath } from 'node:url';
 import { unified } from '@astrojs/markdown-remark';
 import mdx from '@astrojs/mdx';
 import rehypeMermaid from 'rehype-mermaid';
@@ -7,6 +8,13 @@ import rehypeMathjax from 'rehype-mathjax';
 
 export default defineConfig({
   site: 'https://carloscapote.com',
+  vite: {
+    resolve: {
+      alias: {
+        '@src': fileURLToPath(new URL('./src', import.meta.url)),
+      },
+    },
+  },
   integrations: [mdx()],
   markdown: {
     processor: unified({

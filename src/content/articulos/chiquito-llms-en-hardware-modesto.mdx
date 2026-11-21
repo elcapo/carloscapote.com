@@ -8,14 +8,14 @@ projectUrl: "https://github.com/estudio-hawara/chiquito"
 draft: false
 ---
 
-import Note from '../../components/Note.astro';
-import Chart from '../../components/Chart.astro';
-import LayeredInferenceTimeEstimator from '../../components/chiquito/LayeredInferenceTimeEstimator.astro';
-import TokenizerEmulator from '../../components/chiquito/TokenizerEmulator.astro';
-import CheckpointSplitter from '../../components/chiquito/CheckpointSplitter.astro';
-import ForwardPassTimeline from '../../components/chiquito/ForwardPassTimeline.astro';
-import AttentionMaskVisualizer from '../../components/chiquito/AttentionMaskVisualizer.astro';
-import SlidingWindowCache from '../../components/chiquito/SlidingWindowCache.astro';
+import Note from '@src/components/Note.astro';
+import Chart from '@src/components/Chart.astro';
+import LayeredInferenceTimeEstimator from '@src/components/chiquito/LayeredInferenceTimeEstimator.astro';
+import TokenizerEmulator from '@src/components/chiquito/TokenizerEmulator.astro';
+import CheckpointSplitter from '@src/components/chiquito/CheckpointSplitter.astro';
+import ForwardPassTimeline from '@src/components/chiquito/ForwardPassTimeline.astro';
+import AttentionMaskVisualizer from '@src/components/chiquito/AttentionMaskVisualizer.astro';
+import SlidingWindowCache from '@src/components/chiquito/SlidingWindowCache.astro';
 
 Si quieres estudiar cómo funciona un modelo grande de lenguaje por dentro, lo primero que tienes que hacer es cargarlo. Pero imagina que quieres estudiar un modelo de 122B parámetros.<Note label="Aclaración"><strong>122B</strong> sigue la convención anglosajona, donde <em>billion</em> equivale a 10<sup>9</sup>. Es decir, que son <strong>122&nbsp;mil millones</strong> de parámetros.</Note> En condiciones normales, ocupa más de 200 gigas en memoria. Así que, en tu tarjeta gráfica no sé, pero en la mía no cabe.
 
