@@ -3,13 +3,13 @@
 # Builder: imagen oficial de Playwright con Chromium ya instalado. Lo necesita
 # `rehype-mermaid` (estrategia `inline-svg`) durante `astro build` para pintar
 # los diagramas a SVG. También trae Node, así que sirve como entorno de build.
-FROM mcr.microsoft.com/playwright:v1.61.1-noble AS builder
+FROM mcr.microsoft.com/playwright:v1.66.1-noble AS builder
 
 WORKDIR /app
 
-RUN corepack enable && corepack prepare pnpm@10 --activate
+RUN npm install --global pnpm@10
 
-COPY package.json pnpm-lock.yaml ./
+COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
 RUN pnpm install --frozen-lockfile
 
 COPY . .
