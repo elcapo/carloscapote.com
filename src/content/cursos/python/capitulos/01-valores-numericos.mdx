@@ -51,7 +51,7 @@ import "@choo-choo/astro/styles.css";
     parser={pythonPegParser}
     options={{ sizing: "fluid", choiceAlignment: "center" }}
     rule="decinteger"
-    compose="grouped"
+    compose="yes"
     source=
   {`
     nonzerodigit: "1"..."9"
@@ -81,7 +81,7 @@ import "@choo-choo/astro/styles.css";
     parser={pythonPegParser}
     options={{ sizing: "fluid", choiceAlignment: "center" }}
     rule="bininteger"
-    compose="grouped"
+    compose="yes"
     source=
   {`
     bindigit:     "0" | "1"
@@ -110,7 +110,7 @@ import "@choo-choo/astro/styles.css";
     parser={pythonPegParser}
     options={{ sizing: "fluid", choiceAlignment: "center" }}
     rule="octinteger"
-    compose="grouped"
+    compose="yes"
     source=
   {`
     octdigit:     "0"..."7"
@@ -139,7 +139,7 @@ import "@choo-choo/astro/styles.css";
     parser={pythonPegParser}
     options={{ sizing: "fluid", choiceAlignment: "center" }}
     rule="hexinteger"
-    compose="grouped"
+    compose="yes"
     source=
   {`
     digit:        "0"..."9"
@@ -163,24 +163,28 @@ import "@choo-choo/astro/styles.css";
 
 ## Repaso
 
-<ChooChoo
-  parser={pythonPegParser}
-  options={{ sizing: "fluid", choiceAlignment: "center" }}
-  rule="integer"
-  compose="grouped"
-  source=
-{`
-  decinteger:   nonzerodigit (["_"] digit)*
-  bininteger:   "0" ("b" | "B") (["_"] bindigit)+
-  octinteger:   "0" ("o" | "O") (["_"] octdigit)+
-  hexinteger:   "0" ("x" | "X") (["_"] hexdigit)+
-  zerointeger:  "0"+ (["_"] "0")*
-  nonzerodigit: "1"..."9"
-  digit:        "0"..."9"
-  bindigit:     "0" | "1"
-  octdigit:     "0"..."7"
-  hexdigit:     digit | "a"..."f" | "A"..."F"
-  integer:      zerointeger | decinteger | bininteger | octinteger | hexinteger
-`} />
+<Example>
+  <Fragment slot="title">
+    [**Integer literals**](https://docs.python.org/3/reference/lexical_analysis.html#integer-literals) > integer
+  </Fragment>
 
-Fuente: [Integer literals](https://docs.python.org/3/reference/lexical_analysis.html#integer-literals)
+  <ChooChoo
+    parser={pythonPegParser}
+    options={{ sizing: "fluid", choiceAlignment: "center" }}
+    rule="integer"
+    compose="yes"
+    source=
+  {`
+    zerointeger:  "0"+ (["_"] "0")*
+    nonzerodigit: "1"..."9"
+    digit:        "0"..."9"
+    bindigit:     "0" | "1"
+    octdigit:     "0"..."7"
+    hexdigit:     digit | "a"..."f" | "A"..."F"
+    decinteger:   nonzerodigit (["_"] digit)*
+    bininteger:   "0" ("b" | "B") (["_"] bindigit)+
+    octinteger:   "0" ("o" | "O") (["_"] octdigit)+
+    hexinteger:   "0" ("x" | "X") (["_"] hexdigit)+
+    integer:      zerointeger | decinteger | bininteger | octinteger | hexinteger
+  `} />
+</Example>
