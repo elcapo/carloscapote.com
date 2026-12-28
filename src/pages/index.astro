@@ -41,9 +41,9 @@ for (const l of todasLasLecciones) {
       <p class="hero-lede">
         Exploro el software y la cultura libres como base para una sociedad capaz de entender, reproducir y mejorar sus propias herramientas.
       </p>
-      <div class="hero-actions">
+      {articulos.length > 0 && <div class="hero-actions">
         <a href="#proyectos" class="btn">Leer artículos →</a>
-      </div>
+      </div>}
     </div>
   </section>
 
@@ -69,7 +69,8 @@ for (const l of todasLasLecciones) {
   <hr class="rule" />
 
   <!-- ARTÍCULOS RECIENTES -->
-  <section id="apuntes" class="articles">
+  {articulos.length > 0 && <>
+  <section id="proyectos" class="articles">
     <div class="container">
       <header class="articles-header">
         <p class="eyebrow">02 · Últimos artículos</p>
@@ -92,12 +93,14 @@ for (const l of todasLasLecciones) {
   </section>
 
   <hr class="rule" />
+  </>}
 
   <!-- APUNTES -->
+  {apuntes.length > 0 && <>
   <section id="apuntes" class="articles">
     <div class="container">
       <header class="articles-header">
-        <p class="eyebrow">03 · Apuntes</p>
+        <p class="eyebrow">{String(2 + Number(articulos.length > 0)).padStart(2, '0')} · Apuntes</p>
         <h2 class="display display--md">Fichas<br />de estudio.</h2>
       </header>
 
@@ -118,44 +121,39 @@ for (const l of todasLasLecciones) {
   </section>
 
   <hr class="rule" />
+  </>}
 
   <!-- CURSOS RECIENTES -->
+  {cursos.length > 0 && <>
   <section id="cursos" class="articles">
     <div class="container">
       <header class="articles-header">
-        <p class="eyebrow">04 · Últimos cursos</p>
+        <p class="eyebrow">{String(2 + Number(articulos.length > 0) + Number(apuntes.length > 0)).padStart(2, '0')} · Últimos cursos</p>
         <h2 class="display display--md">Leer código,<br />paso a paso.</h2>
       </header>
 
-      {cursos.length > 0 ? (
-        <CursosList
+      <CursosList
           cursos={cursos}
           leccionCount={leccionCount}
           basePath="/cursos"
           headingLevel="h3"
           showDrafts={false}
-        />
-      ) : (
-        <p class="articles-empty">
-          Aún no se ha publicado ningún curso. Vuelve pronto.
-        </p>
-      )}
+      />
 
-      {cursos.length > 0 && (
-        <div class="articles-footer">
-          <a href="/cursos" class="btn btn--ghost">Ver todos los cursos →</a>
-        </div>
-      )}
+      <div class="articles-footer">
+        <a href="/cursos" class="btn btn--ghost">Ver todos los cursos →</a>
+      </div>
     </div>
   </section>
 
   <hr class="rule" />
+  </>}
 
   <!-- LIBRE -->
   <section class="free">
     <div class="container grid-12">
       <div class="free-label">
-        <p class="eyebrow">05 · Posicionamiento</p>
+        <p class="eyebrow">{String(2 + Number(articulos.length > 0) + Number(apuntes.length > 0) + Number(cursos.length > 0)).padStart(2, '0')} · Posicionamiento</p>
       </div>
       <div class="free-body">
         <h2 class="display display--md">
