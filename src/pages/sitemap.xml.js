@@ -1,5 +1,6 @@
 import { getCollection } from 'astro:content';
 import { leccionSlug } from '../components/cursos/leccion-helpers';
+import { gruposDeApuntes } from '../components/apuntes/grupos';
 
 const SITE = 'https://carloscapote.com';
 
@@ -31,6 +32,9 @@ export async function GET() {
     url('/quien-soy/', { changefreq: 'monthly', priority: '0.8' }),
     url('/articulos/', { changefreq: 'weekly', priority: '0.9' }),
     url('/apuntes/', { changefreq: 'weekly', priority: '0.9' }),
+    ...gruposDeApuntes(apuntes).map((grupo) =>
+      url(`/apuntes/${grupo}/`, { changefreq: 'weekly', priority: '0.8' }),
+    ),
     url('/cursos/', { changefreq: 'weekly', priority: '0.9' }),
     ...articulos.map((a) =>
       url(`/articulos/${a.id}/`, {

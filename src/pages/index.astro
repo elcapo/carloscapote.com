@@ -12,7 +12,7 @@ const articulos = (await getCollection('articulos'))
 
 const apuntes = (await getCollection('apuntes'))
   .filter((apunte) => !apunte.data.draft)
-  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
+  .sort((a, b) => a.data.pubDate.valueOf() - b.data.pubDate.valueOf())
   .slice(0, 4);
 
 /* Cursos publicados (sin borradores). En la home mostramos los últimos. */
@@ -93,17 +93,18 @@ for (const l of todasLasLecciones) {
 
   <hr class="rule" />
 
-  <!-- APUNTES RECIENTES -->
+  <!-- APUNTES -->
   <section id="apuntes" class="articles">
     <div class="container">
       <header class="articles-header">
-        <p class="eyebrow">03 · Últimos apuntes</p>
+        <p class="eyebrow">03 · Apuntes</p>
         <h2 class="display display--md">Fichas<br />de estudio.</h2>
       </header>
 
       <ArticlesList
         articulos={apuntes}
         basePath="/apuntes"
+        showDate={false}
         headingLevel="h3"
         numbering="asc"
         maxTags={3}

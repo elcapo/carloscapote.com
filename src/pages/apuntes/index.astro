@@ -2,9 +2,12 @@
 import Layout from '../../layouts/Layout.astro';
 import ArticlesList from '../../components/ArticlesList.astro';
 import { getCollection } from 'astro:content';
+import { gruposDeApuntes, nombreGrupo } from '../../components/apuntes/grupos';
 
 const apuntes = (await getCollection('apuntes', ({ data }) => !data.draft))
-  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+  .sort((a, b) => a.data.pubDate.valueOf() - b.data.pubDate.valueOf());
+const grupos = gruposDeApuntes(apuntes);
+const sinGrupo = apuntes.filter((apunte) => !apunte.id.includes('/') || apunte.id.startsWith('tags/'));
 ---
 
 <Layout
@@ -25,11 +28,26 @@ const apuntes = (await getCollection('apuntes', ({ data }) => !data.draft))
 
   <section class="list-section">
     <div class="container">
-      <ArticlesList articulos={apuntes}
-        basePath="/apuntes"
-        numbering="asc"
-        maxTags={3}
-        showDrafts={false} />
+      {grupos.map((grupo) => (
+        <div class="grupo">
+          <h2>{nombreGrupo(grupo)}</h2>
+          <ArticlesList
+            articulos={apuntes.filter((apunte) => apunte.id.startsWith(`${grupo}/`)).slice(0, 3)}
+            basePath="/apuntes"
+            headingLevel="h3"
+            numbering="asc"
+            maxTags={3}
+            showDate={false}
+          />
+          <a href={`/apuntes/${grupo}`} class="btn btn--ghost">Ver todos los apuntes de {nombreGrupo(grupo)} →</a>
+        </div>
+      ))}
+      {sinGrupo.length > 0 && (
+        <div class="grupo">
+          <h2>Otros apuntes</h2>
+          <ArticlesList articulos={sinGrupo} basePath="/apuntes" headingLevel="h3" numbering="asc" maxTags={3} showDate={false} />
+        </div>
+      )}
     </div>
   </section>
 </Layout>
@@ -52,4 +70,7 @@ const apuntes = (await getCollection('apuntes', ({ data }) => !data.draft))
   .list-section {
     padding-block: clamp(3rem, 6vw, 5rem) clamp(5rem, 11vw, 8rem);
   }
+  .grupo + .grupo { margin-top: 4rem; }
+  .grupo h2 { margin-bottom: 1.5rem; }
+  .grupo .btn { margin-top: 1.5rem; }
 </style>

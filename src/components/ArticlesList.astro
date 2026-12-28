@@ -12,6 +12,7 @@ interface Props {
   numbering?: 'asc' | 'desc';
   maxTags?: number;
   showDrafts?: boolean;
+  showDate?: boolean;
 }
 
 const {
@@ -21,6 +22,7 @@ const {
   numbering = 'desc',
   maxTags,
   showDrafts = false,
+  showDate = true,
 } = Astro.props;
 
 const TitleTag = headingLevel;
@@ -47,7 +49,7 @@ const indexFor = (i: number) =>
           </TitleTag>
           <p class="article-desc">{a.data.description}</p>
           <div class="article-meta">
-            <span class="mono">{fmt(a.data.pubDate)}</span>
+            {showDate && <span class="mono">{fmt(a.data.pubDate)}</span>}
             {showDrafts && a.data.draft && <span class="badge">Borrador</span>}
             {tags.map(t => <a href={`${basePath}/tags/${encodeURIComponent(t)}`} class="tag">{t}</a>)}
           </div>
@@ -59,12 +61,13 @@ const indexFor = (i: number) =>
 </ul>
 
 <script>
-  const list = document.querySelector('.articles-list');
-  list?.addEventListener('click', (e) => {
-    const row = e.target.closest('.article-row');
-    if (!row) return;
-    if (e.target.closest('a')) return;
-    window.location.href = row.dataset.href;
+  document.querySelectorAll('.articles-list').forEach((list) => {
+    list.addEventListener('click', (e) => {
+      const row = e.target.closest('.article-row');
+      if (!row) return;
+      if (e.target.closest('a')) return;
+      window.location.href = row.dataset.href;
+    });
   });
 </script>
 

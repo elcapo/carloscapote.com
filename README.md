@@ -144,6 +144,18 @@ draft: true
 ---
 ```
 
+## Apuntes
+
+Los apuntes son archivos `.md` o `.mdx` en `src/content/apuntes/`. Se pueden
+agrupar en subcarpetas: por ejemplo, `calculo/tema.mdx` se publica en
+`/apuntes/calculo/tema` y aparece también en `/apuntes/calculo`. La primera
+carpeta determina el grupo; `tags` está reservado para las etiquetas. Los
+archivos en la raíz siguen apareciendo en el listado general.
+
+Al mover apuntes que ya tengan URL públicas, hay que añadir las redirecciones
+permanentes correspondientes en `nginx.conf`. Estas se aplican en producción,
+no en `pnpm dev` ni `pnpm preview`.
+
 ## Cursos y lecciones
 
 La sección de cursos vive en `src/content/cursos/`. Cada curso es una carpeta con un `index.md` (presentación del curso) y una subcarpeta `capitulos/` con las lecciones.

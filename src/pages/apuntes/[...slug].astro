@@ -13,8 +13,6 @@ export async function getStaticPaths() {
 const { entry } = Astro.props;
 const { Content } = await render(entry);
 
-const fmt = (d: Date) =>
-  d.toLocaleDateString('es-ES', { year: 'numeric', month: 'long', day: 'numeric' });
 ---
 
 <Layout title={`${entry.data.title} — Carlos Capote`} description={entry.data.description}>
@@ -28,7 +26,6 @@ const fmt = (d: Date) =>
         <p class="apunte-lede">{entry.data.description}</p>
 
         <div class="apunte-meta">
-          <span class="mono">{fmt(entry.data.pubDate)}</span>
           {entry.data.draft && <span class="badge">Borrador</span>}
           {entry.data.tags.map((t) => <a href={`/apuntes/tags/${encodeURIComponent(t)}`} class="tag-inline">{t}</a>)}
         </div>
