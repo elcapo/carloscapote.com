@@ -1,13 +1,22 @@
 ---
+import { getCollection } from 'astro:content';
+import { visible } from './cursos/draft-filter';
+
 const path = Astro.url.pathname;
 const isActive = (p: string) =>
   p === '/' ? path === '/' : path.startsWith(p);
 
+const [cursos, articulos, apuntes] = await Promise.all([
+  getCollection('cursos', visible),
+  getCollection('articulos', ({ data }) => !data.draft),
+  getCollection('apuntes', ({ data }) => !data.draft),
+]);
+
 const navItems = [
   { href: '/',         label: 'Inicio',    active: isActive('/') && path === '/' },
-  { href: '/cursos',   label: 'Cursos',    active: isActive('/cursos') },
-  { href: '/articulos',label: 'Artículo',  active: isActive('/articulos') },
-  { href: '/apuntes',  label: 'Apuntes',   active: isActive('/apuntes') },
+  ...(cursos.length ? [{ href: '/cursos', label: 'Cursos', active: isActive('/cursos') }] : []),
+  ...(articulos.length ? [{ href: '/articulos', label: 'Artículo', active: isActive('/articulos') }] : []),
+  ...(apuntes.length ? [{ href: '/apuntes', label: 'Apuntes', active: isActive('/apuntes') }] : []),
   { href: '/quien-soy',label: 'Quién soy', active: isActive('/quien-soy') },
 ];
 ---
