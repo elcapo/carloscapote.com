@@ -14,48 +14,6 @@ Sitio web personal de [Carlos Capote](https://carloscapote.com): software y cult
 - Soporte automático de **modo claro / oscuro** vía `prefers-color-scheme`.
 - Accesibilidad: contraste AA, focus visibles, `prefers-reduced-motion`, skip link.
 
-## Estructura
-
-```
-src/
-├── components/
-│   ├── Header.astro
-│   ├── Footer.astro
-│   ├── ArticlesList.astro
-│   ├── Chart.astro          # Gráfica: SSR build-time + hidratación cliente
-│   ├── chart-ssr.ts         # Render SVG server-side de Chart.js
-│   ├── Note.astro           # Notas al margen / aclaraciones
-│   ├── chiquito/            # Widgets interactivos del artículo "chiquito"
-│   └── cursos/              # Sección de cursos
-│       ├── CursosList.astro          # Listado de cursos (estilo ArticlesList)
-│       ├── CursoTemario.astro        # Menú lateral colapsable por curso
-│       ├── LeccionVideo.astro        # Reproductor 16:9 (iframe o <video>)
-│       ├── LeccionNavegacion.astro   # Anterior / siguiente / volver al curso
-│       └── leccion-helpers.ts        # Orden, agrupación por bloque, slugs
-├── content/
-│   ├── articulos/           # Artículos en Markdown / MDX
-│   └── cursos/              # Cursos: index.md por curso + capitulos/*.md
-├── content.config.ts        # Esquemas de las colecciones (articulos, apuntes, cursos, lecciones)
-├── layouts/
-│   ├── Layout.astro
-│   ├── PageLayout.astro
-│   └── CursoLayout.astro    # Layout de lección: temario lateral + vídeo/prosa
-├── pages/
-│   ├── index.astro          # Landing
-│   ├── quien-soy.mdx
-│   ├── rss.xml.js           # Feed RSS
-│   ├── sitemap.xml.js
-│   ├── articulos/
-│   ├── apuntes/
-│   └── cursos/
-│       ├── index.astro              # Listado de cursos
-│       ├── [curso]/
-│       │   ├── index.astro          # Presentación del curso + temario
-│       │   └── [leccion].astro       # Página de cada lección
-│       └── tags/[tag].astro
-└── styles/global.css
-```
-
 ## Desarrollo
 
 ```bash
@@ -215,4 +173,4 @@ El contenido de un curso puede vivir en un repositorio externo. En ese caso, los
 
 ## Licencia
 
-Contenidos bajo [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Código bajo licencia libre (por definir).
+Contenidos bajo [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Código bajo licencia [MIT](https://mit-license.org/).
