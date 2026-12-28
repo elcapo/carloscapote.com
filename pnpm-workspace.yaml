@@ -2,3 +2,8 @@ allowBuilds:
   canvas: true
   esbuild: true
   sharp: true
+minimumReleaseAgeExclude:
+  - '@choo-choo/parser-python-peg@0.3.0 || 0.4.0'
+  - '@choo-choo/astro@0.2.1'
+  - '@choo-choo/core@0.3.0'
+  - '@choo-choo/parser-utils@0.1.4'

@@ -1,0 +1,186 @@
+---
+title: "Valores numéricos"
+description: "Enteros, números de coma flotante y números imaginarios."
+curso: "python"
+bloque: "Fundamentos del lenguaje"
+orden: 0
+draft: true
+---
+
+import Example from '@src/components/Example.astro';
+import ChooChoo from "@choo-choo/astro";
+import { pythonPegParser } from "@choo-choo/parser-python-peg";
+import "@choo-choo/astro/styles.css";
+
+## Enteros
+
+### Zeros
+
+<Example>
+  <Fragment slot="title">
+    [**Integer literals**](https://docs.python.org/3/reference/lexical_analysis.html#integer-literals) > zerointeger
+  </Fragment>
+
+  <ChooChoo
+    parser={pythonPegParser}
+    options={{ sizing: "fluid", choiceAlignment: "center" }}
+    source=
+  {`
+    zerointeger:  "0"+ (["_"] "0")*
+  `} />
+</Example>
+
+<Example>
+  <Fragment slot="title">
+    **more_itertools** > [more_itertools/more.py](https://github.com/more-itertools/more-itertools/blob/a49d0c5db3087f8788b0c0c9cf11769e1240850d/more_itertools/more.py#L4502")
+  </Fragment>
+
+  ```python
+  index = 0
+  ```
+</Example>
+
+### Enteros no nulos
+
+<Example>
+  <Fragment slot="title">
+    [**Integer literals**](https://docs.python.org/3/reference/lexical_analysis.html#integer-literals) > decinteger
+  </Fragment>
+
+  <ChooChoo
+    parser={pythonPegParser}
+    options={{ sizing: "fluid", choiceAlignment: "center" }}
+    rule="decinteger"
+    compose="grouped"
+    source=
+  {`
+    nonzerodigit: "1"..."9"
+    digit:        "0"..."9"
+    decinteger:   nonzerodigit (["_"] digit)*
+  `} />
+</Example>
+
+<Example>
+  <Fragment slot="title">
+    **pendulum** > [src/pendulum/constants.py](https://github.com/python-pendulum/pendulum/blob/74e7b19cba01de22b8cc44612143243aff4d0813/src/pendulum/constants.py#L10)
+  </Fragment>
+
+  ```python
+  DAYS_PER_WEEK = 7
+  ```
+</Example>
+
+### Binarios
+
+<Example>
+  <Fragment slot="title">
+    [**Integer literals**](https://docs.python.org/3/reference/lexical_analysis.html#integer-literals) > bininteger
+  </Fragment>
+
+  <ChooChoo
+    parser={pythonPegParser}
+    options={{ sizing: "fluid", choiceAlignment: "center" }}
+    rule="bininteger"
+    compose="grouped"
+    source=
+  {`
+    bindigit:     "0" | "1"
+    bininteger:   "0" ("b" | "B") (["_"] bindigit)+
+  `} />
+</Example>
+
+<Example>
+  <Fragment slot="title">
+    **rich** > [rich/style.py](https://github.com/Textualize/rich/blob/7d1483398facc2a90e7dd247cf5a355980fb2d97/rich/style.py#L300)
+  </Fragment>
+
+  ```python
+  if bits & 0b0000000001111:
+  ```
+</Example>
+
+### Octales
+
+<Example>
+  <Fragment slot="title">
+    [**Integer literals**](https://docs.python.org/3/reference/lexical_analysis.html#integer-literals) > octinteger
+  </Fragment>
+
+  <ChooChoo
+    parser={pythonPegParser}
+    options={{ sizing: "fluid", choiceAlignment: "center" }}
+    rule="octinteger"
+    compose="grouped"
+    source=
+  {`
+    octdigit:     "0"..."7"
+    octinteger:   "0" ("o" | "O") (["_"] octdigit)+
+  `} />
+</Example>
+
+<Example>
+  <Fragment slot="title">
+    **click** > [src/click/_compat.py](https://github.com/pallets/click/blob/fb0a8e1a6283e5267478120a6cc0a01909fff3b0/src/click/_compat.py#L428)
+  </Fragment>
+
+  ```python
+  fd = os.open(tmp_filename, flags, 0o666 if perm is None else perm)
+  ```
+</Example>
+
+### Hexadecimales
+
+<Example>
+  <Fragment slot="title">
+    [**Integer literals**](https://docs.python.org/3/reference/lexical_analysis.html#integer-literals) > hexinteger
+  </Fragment>
+
+  <ChooChoo
+    parser={pythonPegParser}
+    options={{ sizing: "fluid", choiceAlignment: "center" }}
+    rule="hexinteger"
+    compose="grouped"
+    source=
+  {`
+    digit:        "0"..."9"
+    hexdigit:     digit | "a"..."f" | "A"..."F"
+    hexinteger:   "0" ("x" | "X") (["_"] hexdigit)+
+  `} />
+</Example>
+
+<Example>
+  <Fragment slot="title">
+    **rich** > [rich/cells.py](https://github.com/Textualize/rich/blob/7d1483398facc2a90e7dd247cf5a355980fb2d97/rich/cells.py#L16)
+  </Fragment>
+
+  ```python
+  _SINGLE_CELL_UNICODE_RANGES: list[tuple[int, int]] = [
+      (0x20, 0x7E),  # Latin (excluding non-printable)
+      # ...
+    ]
+  ```
+</Example>
+
+## Repaso
+
+<ChooChoo
+  parser={pythonPegParser}
+  options={{ sizing: "fluid", choiceAlignment: "center" }}
+  rule="integer"
+  compose="grouped"
+  source=
+{`
+  decinteger:   nonzerodigit (["_"] digit)*
+  bininteger:   "0" ("b" | "B") (["_"] bindigit)+
+  octinteger:   "0" ("o" | "O") (["_"] octdigit)+
+  hexinteger:   "0" ("x" | "X") (["_"] hexdigit)+
+  zerointeger:  "0"+ (["_"] "0")*
+  nonzerodigit: "1"..."9"
+  digit:        "0"..."9"
+  bindigit:     "0" | "1"
+  octdigit:     "0"..."7"
+  hexdigit:     digit | "a"..."f" | "A"..."F"
+  integer:      zerointeger | decinteger | bininteger | octinteger | hexinteger
+`} />
+
+Fuente: [Integer literals](https://docs.python.org/3/reference/lexical_analysis.html#integer-literals)

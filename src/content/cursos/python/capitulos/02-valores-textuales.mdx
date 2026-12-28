@@ -1,0 +1,33 @@
+---
+title: "Valores textuales"
+description: "Tipos de cadenas de texto."
+curso: "python"
+bloque: "Fundamentos del lenguaje"
+orden: 0
+draft: true
+---
+
+import ChooChoo from "@choo-choo/astro";
+import { pythonPegParser } from "@choo-choo/parser-python-peg";
+import "@choo-choo/astro/styles.css";
+
+## Tipos de cadenas de texto
+
+<ChooChoo
+    parser={pythonPegParser}
+    options={{ sizing: "fluid", choiceAlignment: "center" }}
+    rule="STRING"
+    compose="grouped"
+    source=
+{`
+    longstringitem:  stringitem | newline
+    stringprefix:    <("r" | "u" | "b" | "br" | "rb"), case-insensitive>
+    stringcontent:
+    | "'''" ( !"'''" longstringitem)* "'''"
+    | '"""' ( !'"""' longstringitem)* '"""'
+    | "'" ( !"'" stringitem)* "'"
+    | '"' ( !'"' stringitem)* '"'
+    STRING:          [stringprefix] (stringcontent)
+`} />
+
+Fuente: [String literals](https://docs.python.org/3/reference/lexical_analysis.html#formal-grammar)
